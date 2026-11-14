@@ -42,7 +42,7 @@ Audit first. Repair only what you tick. Tell MPD once. Undo if you change your m
 | --- | --- |
 | [What MPDantic is](What-MPDantic-Is) | Why it exists, what it fixes, what it deliberately does not |
 | [How it works](How-It-Works) | Scan → findings → repair → update library → dismissals |
-| [Install and use](Install-and-Use) | From the release zip to the pages on port 6218 |
+| [Install and use](Install-and-Use) | From the plugin store or a release zip to the pages on port 6218 |
 | [Architecture](Architecture) | Rust core + Node shell, mounts, journal, security shape |
 | [Findings and codes](Findings-and-Codes) | C01–C14, T01–T12, P01–P09 — what each means |
 

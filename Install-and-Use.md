@@ -2,11 +2,50 @@
 
 ## Install
 
-1. Take the latest release zip from [Releases](https://github.com/foonerd/mpdantic/releases) (signed; `SHA256SUMS` and signatures beside the zip).
-2. In Volumio: **Plugins → Install from file** (or the equivalent on your image) and choose the zip.
-3. The installer checks that the core binary for the player's architecture runs, then lays down the systemd unit, data folder, sudoers entry, and mount helper (see [Architecture](Architecture)).
+MPDantic is in the Volumio plugin store as a beta; 0.1.8 is the first store release. There are two ways in: the store, or a release zip over SSH. Volumio's plugin page has no install-from-file option.
 
-Architectures in the zip: `arm`, `armv7`, `armv8`, `x64`.
+### From the plugin store (beta)
+
+Volumio's store offers beta versions only to a player in plugin test mode.
+
+1. Open `http://<player>/dev` and, under **Plugins Test Mode**, press **TRUE**.
+2. In Volumio: **Plugins > Search Plugins**, find **MPDantic**, open it and press its **Install v... (beta)** button.
+3. Switch it on under **Plugins > Installed Plugins**.
+
+Test mode stays on until **FALSE** is pressed on the same page. While it is on, the store offers beta versions of every plugin, not only this one; while it is off, newer MPDantic betas are not offered either.
+
+### From a release zip
+
+For a release that is not in the store yet. It needs SSH.
+
+1. Open `http://<player>/dev` and, under **SSH**, press **ENABLE**.
+2. Log in from a terminal on your computer (Windows 10 and 11 have `ssh` in PowerShell): `ssh volumio@<player>`, password `volumio`.
+3. Set `V` to the version you want from [Releases](https://github.com/foonerd/mpdantic/releases), then run the lines one at a time:
+
+```
+V=0.1.8
+cd ~
+mkdir mpdantic-$V
+wget https://github.com/foonerd/mpdantic/releases/download/v$V/mpdantic-$V.zip
+cd mpdantic-$V
+miniunzip ../mpdantic-$V.zip
+volumio plugin install
+```
+
+4. Volumio warns that the plugin is not verified by Volumio and asks whether to install it anyway: answer `y`.
+5. Type `exit` to leave SSH, and switch MPDantic on under **Plugins > Installed Plugins**.
+
+Keep the zip outside the folder it is unzipped into, as above: `volumio plugin install` packs that folder and moves every `.zip` in it, so a second zip there breaks the install. The release is signed: `SHA256SUMS` and its signature sit beside the zip on the release page, `MANIFEST` and its signature inside it.
+
+### Moving to a newer version
+
+Volumio does not install over a plugin that is already there. To move from one zip to the next, or from a zip install to the store, uninstall first (**Plugins > Installed Plugins > MPDantic > Uninstall**), then install the new version either way. The data folder `/data/INTERNAL/mpdantic`, with the undo journal, stays (see [Uninstall](#uninstall)).
+
+### What the installer does
+
+The installer checks that the core binary for the player's architecture runs, then lays down the systemd unit, data folder, sudoers entry, and mount helper (see [Architecture](Architecture)).
+
+Architectures in the zip: `arm`, `armv7`, `armv8`, `x64`. The store lists it for `armhf` and `amd64` players.
 
 > Every write is undoable from the Written tab — still, try first on a library you can afford to experiment with.
 
