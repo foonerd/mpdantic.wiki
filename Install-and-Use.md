@@ -57,16 +57,41 @@ Architectures in the zip: `arm`, `armv7`, `armv8`, `x64`. The store lists it for
 
 The page is the library as MPD sees it: roots `NAS`, `USB`, `INTERNAL`, one directory at a time. Eight tabs under the folder in hand: **Ignore · CUE sheets · Tags · Playlists · Volumio · Written · System · About**.
 
-```
-  ┌─────────────────────────────────────────────────────────┐
-  │  NAS / Jazz / Kind of Blue                              │
-  ├──────────┬──────┬──────┬──────────┬────────┬────────────┤
-  │ Ignore   │ CUE  │ Tags │ Playlists│ …      │ About      │
-  ├──────────┴──────┴──────┴──────────┴────────┴────────────┤
-  │  [ Check this folder ]                    (read-only)   │
-  │                                                         │
-  │  findings…  →  Repair  →  Preview  →  [ Write ] [Cancel]│
-  └─────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+  subgraph roots["Library roots"]
+    direction LR
+    NAS["NAS"]
+    USB["USB"]
+    INT["INTERNAL"]
+  end
+
+  roots --> folder["One folder in hand"]
+
+  subgraph tabs["Eight tabs on that folder"]
+    direction LR
+    Ignore
+    CUE["CUE sheets"]
+    Tags
+    Playlists
+    Volumio
+    Written
+    System
+    About
+  end
+
+  folder --> tabs
+
+  tabs --> check["Check this folder · read-only"]
+  check --> findings["Findings"]
+  findings --> repair["Repair"]
+  repair --> preview["Preview"]
+
+  preview --> write["Write"]
+  preview --> cancel["Cancel"]
+
+  write --> done["Library changed · only Write commits"]
+  cancel --> check
 ```
 
 ## A first session that teaches the product
